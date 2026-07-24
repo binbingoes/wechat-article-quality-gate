@@ -1,1 +1,2 @@
 timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
+2026-07-25T01:55:54+0800	e5df229	wechat-article-quality-gate	-	54.1	baseline	-	3 paired prompts; 2 blind judges; runtime_warn=0; negative transfer in draft-only mode	full_test
