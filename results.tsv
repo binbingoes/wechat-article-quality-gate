@@ -1,3 +1,4 @@
 timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
 2026-07-25T01:55:54+0800	e5df229	wechat-article-quality-gate	-	54.1	baseline	-	3 paired prompts; 2 blind judges; runtime_warn=0; negative transfer in draft-only mode	full_test
 2026-07-25T02:05:51+0800	c93a0b3	wechat-article-quality-gate	54.1	77.4	keep	实测表现	Added WRITE/REVIEW/PREFLIGHT/PUBLISH routing; fixed draft-only negative transfer; 2 judges keep	full_test
+2026-07-25T02:16:39+0800	61b20bb	wechat-article-quality-gate	77.4	82.1	keep	失败模式	Added evidence checkpoint and 3-stage fallback table; no regression; 2 judges keep	full_test
