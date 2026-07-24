@@ -16,23 +16,38 @@ description: Review, rewrite, format, and gate WeChat Official Account articles 
 
 参考文章只用于抽象结构和视觉规律。不得复制其句子、段落、标题公式或装饰模板。
 
+## Route the task before applying the gate
+
+先根据用户要求的最终结果选择一个模式，不得把低风险任务自动升级成发布流程：
+
+| 模式 | 触发条件 | 本次交付 |
+|---|---|---|
+| `WRITE` | 起草、改写、润色、排版文案，但没有要求判断能否发布 | 直接交付成稿；不输出 `PASS/BLOCK`、脚本状态或发布清单 |
+| `REVIEW` | 审查、纠错、事实核对、去 AI 味 | 输出问题、修订稿和已实际完成的检查；不声称已通过手机预览 |
+| `PREFLIGHT` | 判断是否可发、上传草稿、检查预览 | 执行完整门禁，结论为 `READY_FOR_PREVIEW` 或 `BLOCK` |
+| `PUBLISH` | 明确要求在公众号后台发布 | 执行完整门禁和平台操作；只有取得平台成功回执后才能写“已发布” |
+
+用户意图不明确时选择影响更小的模式。文章“准备以后发公众号”不等于已经授权上传或发布。
+
+`WRITE` 模式必须保护原稿尺度与声音：除非用户要求扩写，成稿长度不得明显超过素材，短手记不强加编号章节，不附流程化核对表。
+
 ## Workflow
 
-### 1. Establish the publishing truth
+### 1. Establish the working truth
 
 先确认文章的受众、目的、最新口径、发布时间和已有媒体素材。以用户最后一次明确修改为最高优先级，旧稿、旧表格和历史数字只能作为待核对材料。
 
 建立一张简短事实表，至少覆盖：人名与角色名、日期、数量、比例、目标与现状、地点、待遇、链接、行动入口。遇到来源冲突时暂停发布结论，明确列出冲突，不自行拼接口径。
 
-### 2. Run the static audit
+### 2. Run the static audit when evidence exists
 
-对本地 Markdown 或 HTML 先运行：
+`REVIEW`、`PREFLIGHT`、`PUBLISH` 模式下，如果存在可读取的本地 Markdown 或 HTML，运行：
 
 ```bash
 python3 scripts/audit_article.py /absolute/path/to/article.md --json
 ```
 
-脚本的 blocker 必须全部清零。warning 需要人工判断并在交付中说明处理结果。脚本通过不等于文章已经通过事实审查。
+脚本的 blocker 必须全部清零。warning 需要人工判断并在交付中说明处理结果。没有文件或没有实际执行命令时，检查状态只能写“未运行”；脚本通过不等于文章已经通过事实审查。`WRITE` 模式不为展示流程而强行运行或汇报脚本。
 
 ### 3. Choose one primary style
 
@@ -59,7 +74,7 @@ python3 scripts/audit_article.py /absolute/path/to/article.md --json
 
 ### 5. Apply hard gates
 
-以下任一项存在，结论必须为 `BLOCK`：
+`REVIEW`、`PREFLIGHT`、`PUBLISH` 模式下，以下任一项存在，结论必须为 `BLOCK`。`WRITE` 模式要在成稿中修正这些问题，但不额外输出门禁状态：
 
 - 出现编辑或来源痕迹，如 `飞书原文：`、`内部原文：`、`待确认`、`TODO`、`占位`、`第xx天`、草稿 ID。
 - 人名、Agent 名称、数字、日期、比例、待遇、入口或链接与最新口径不一致。
@@ -81,17 +96,21 @@ python3 scripts/audit_article.py /absolute/path/to/article.md --json
 - 目录、编号、引用、列表在微信编辑器中是否变形。
 - 文末入口是否唯一、准确、可执行。
 
-用户只要求审查时，不上传、不保存平台草稿、不发布。用户明确要求发布时，也必须先报告 `PASS`，再执行已授权的发布步骤。已经发布的文章不能被当作已通过本地改稿自动回写；需明确说明平台可用的更正方式。
+用户只要求审查时，不上传、不保存平台草稿、不发布。`PUBLISH` 模式必须先满足 `PASS`，再执行已授权的发布步骤。已经发布的文章不能被当作已通过本地改稿自动回写；需明确说明平台可用的更正方式。
 
 ### 7. Run the audit again
 
 修改后再次运行脚本，并按 `references/quality-checklist.md` 人工复核。只有“无 blocker + 总分至少 85 + 手机预览通过”才给出 `PASS`。
 
-## Output contract
+## Output contract by mode
 
-每次审查至少交付：
+`WRITE`：只交付成稿；用户要求时再附标题、摘要或简短风格说明。
 
-1. `结论`：`PASS` 或 `BLOCK`。
+`REVIEW`：交付问题清单、修订稿、已完成检查及仍待核对项。没有发布请求时不判定发布 `BLOCK`。
+
+`PREFLIGHT`、`PUBLISH` 至少交付：
+
+1. `结论`：`PREFLIGHT` 使用 `READY_FOR_PREVIEW/BLOCK`；`PUBLISH` 使用 `PASS/BLOCK`。
 2. `阻断问题`：按事实、文字、排版、媒体分类；无则写“无”。
 3. `风格选择`：说明主风格及为什么适合本文。
 4. `修订稿`：可以直接进入公众号编辑器的完整版本。
