@@ -6,6 +6,8 @@
 
 ## 安装
 
+前置条件：Node.js 22.20 或更高版本。
+
 ```bash
 npx skills add binbingoes/wechat-article-quality-gate
 ```
