@@ -39,6 +39,8 @@ description: Review, rewrite, format, and gate WeChat Official Account articles 
 
 建立一张简短事实表，至少覆盖：人名与角色名、日期、数量、比例、目标与现状、地点、待遇、链接、行动入口。遇到来源冲突时暂停发布结论，明确列出冲突，不自行拼接口径。
 
+涉及“第 N 天”、周年、倒计时或连续记录时，单独登记`事件日期/系列起算日`、`目标事件日期（如适用）`、`时区`和`拟发布日期`。系列天数按事件日期计算：包含起算日时使用`事件日期与起算日的日历日差 + 1`；不得默认用写稿日、上传日或发布日期代替事件日期。任一必要日期、起算规则或总天数未确认时保留明确占位并在 `PREFLIGHT/PUBLISH` 阻断，不猜测“第几天”。
+
 ### 2. Run the static audit when evidence exists
 
 `REVIEW`、`PREFLIGHT`、`PUBLISH` 模式下，如果存在可读取的本地 Markdown 或 HTML，运行：
@@ -94,6 +96,7 @@ python3 scripts/audit_article.py /absolute/path/to/article.md --json
 - 禁止把短素材擅自扩成长文、强套编号章节或改成咨询报告。
 - 禁止把裸链接当成已嵌入的视频号卡片，把本地改稿当成线上已更新。
 - 禁止猜测日期、名称、数字和状态，或把目标、要求写成已实现结果。
+- 禁止用发布日期或当前日期替代事件日期计算“第 N 天”；起算日、时区或计算规则不清时必须阻断发布。
 - 禁止在没有明确授权和平台成功回执时声称已保存、上传或发布。
 
 ### 6. Preview before publish
